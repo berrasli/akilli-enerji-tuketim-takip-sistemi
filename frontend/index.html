@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akıllı Enerji Tüketim Takip Sistemi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Akıllı Enerji Tüketim Takip Sistemi</h1>
+      <p>AWS IoT Core, Lambda ve DynamoDB ile bulut tabanlı tüketim izleme</p>
+    </div>
+    <button id="refreshBtn">Verileri Yenile</button>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card">
+        <span>Toplam Kayıt</span>
+        <strong id="count">-</strong>
+      </div>
+      <div class="card">
+        <span>Toplam Tüketim</span>
+        <strong id="totalKwh">-</strong>
+      </div>
+      <div class="card">
+        <span>Ortalama Güç</span>
+        <strong id="avgPower">-</strong>
+      </div>
+      <div class="card alert-card">
+        <span>Son Durum</span>
+        <strong id="latestStatus">-</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Anlık Tüketim Grafiği</h2>
+        <p>Son kayıtlar kW değerine göre gösterilir.</p>
+      </div>
+      <canvas id="energyChart" width="900" height="320"></canvas>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Son IoT Ölçümleri</h2>
+        <p>IoT cihazından gelen veriler Lambda tarafından DynamoDB'ye kaydedilir.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Zaman</th>
+              <th>Cihaz</th>
+              <th>Konum</th>
+              <th>Güç</th>
+              <th>Tüketim</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody id="readingRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

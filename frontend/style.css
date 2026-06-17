@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172033;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 28px 8%;
+  background: #18233f;
+  color: white;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+button {
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+main {
+  width: 84%;
+  margin: 26px auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.card, .panel {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(20, 35, 70, 0.08);
+}
+
+.card {
+  padding: 20px;
+}
+
+.card span {
+  display: block;
+  font-size: 14px;
+  color: #677089;
+  margin-bottom: 10px;
+}
+
+.card strong {
+  font-size: 26px;
+}
+
+.alert-card strong {
+  font-size: 20px;
+}
+
+.panel {
+  padding: 22px;
+  margin-bottom: 22px;
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.panel-title h2 {
+  margin: 0;
+}
+
+.panel-title p {
+  margin: 0;
+  color: #69738c;
+}
+
+canvas {
+  width: 100%;
+  border: 1px solid #e3e8f2;
+  border-radius: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px 10px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+th {
+  color: #526079;
+  font-size: 14px;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eef3ff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.error {
+  padding: 16px;
+  background: #fff2f2;
+  border: 1px solid #ffd0d0;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+  header, .panel-title {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  main {
+    width: 94%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
